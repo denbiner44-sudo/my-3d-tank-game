@@ -3,480 +3,303 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вікна & Двері Кам'янське (Правий берег) — Продаж, замір та монтаж під ключ</title>
+  <title>Вікна & Двері Кам'янське (Правий берег)</title>
   <style>
-    :root {
-      --primary: #0f4c81;
-      --primary-dark: #093154;
-      --primary-light: #e0f2fe;
-      --tg: #24A1DE;
-      --tg-hover: #1b87bc;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --bg: #f8fafc;
-      --white: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 10px 25px -5px rgba(15, 76, 129, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
     }
+    a { text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    a {
-      text-decoration: none;
+    /* Шапка */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Верхня панель */
-    .top-bar {
-      background: var(--primary-dark);
-      color: #e2e8f0;
-      font-size: 13px;
-      padding: 9px 0;
-    }
-
-    .top-bar-inner {
+    .header-flex {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Шапка */
-    header {
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
       gap: 12px;
     }
-
-    .logo-icon {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: var(--white);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 19px;
-    }
-
-    .logo-text strong {
-      display: block;
-      font-size: 18px;
-      color: var(--primary-dark);
-      line-height: 1.2;
-    }
-
-    .logo-text span {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    nav {
-      display: flex;
-      gap: 24px;
-    }
-
-    nav a {
-      color: var(--text);
-      font-weight: 500;
-      font-size: 15px;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--primary);
-    }
+    .logo { font-size: 20px; font-weight: 800; color: #0f4c81; }
+    .logo small { display: block; font-size: 12px; font-weight: 400; color: #64748b; }
 
     .btn-tg {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background-color: var(--tg);
-      color: var(--white);
+      background: #24A1DE;
+      color: #ffffff;
       font-weight: 600;
       padding: 11px 20px;
-      border-radius: 10px;
+      border-radius: 8px;
       border: none;
       cursor: pointer;
       font-size: 15px;
-      transition: all 0.2s;
     }
+    .btn-tg:hover { background: #1c88bd; }
 
-    .btn-tg:hover {
-      background-color: var(--tg-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(36, 161, 222, 0.3);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      font-weight: 600;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 15px;
-      transition: all 0.2s;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    /* Головний екран (Hero) */
+    /* Головний екран */
     .hero {
-      position: relative;
-      background: linear-gradient(105deg, rgba(9, 49, 84, 0.92) 0%, rgba(15, 76, 129, 0.84) 55%, rgba(15, 76, 129, 0.72) 100%),
-                  url('https://unsplash.com') center/cover no-repeat;
-      color: var(--white);
-      padding: 76px 0;
+      background: linear-gradient(135deg, #093154 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 60px 0;
     }
-
     .hero-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
+      gap: 32px;
       align-items: center;
     }
-
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(245, 158, 11, 0.22);
-      border: 1px solid rgba(245, 158, 11, 0.55);
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.25);
       color: #fde68a;
-      padding: 6px 14px;
-      border-radius: 50px;
+      padding: 5px 14px;
+      border-radius: 20px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: 40px;
-      line-height: 1.18;
-      margin-bottom: 18px;
-      font-weight: 800;
-    }
-
-    .hero p {
-      font-size: 17px;
-      color: #e2e8f0;
-      margin-bottom: 28px;
-      max-width: 580px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 34px;
-    }
-
-    .hero-features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding-top: 22px;
-    }
-
-    .hero-feat strong {
-      display: block;
-      font-size: 20px;
-      color: #fbbf24;
-    }
-
-    .hero-feat span {
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-
-    /* Картка швидкого виклику замірника в Hero */
-    .hero-card {
-      background: var(--white);
-      color: var(--text);
-      padding: 28px;
-      border-radius: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
-    }
-
-    .hero-card h3 {
-      font-size: 21px;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .hero-card p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .form-group {
       margin-bottom: 14px;
     }
+    .hero h1 { font-size: 36px; line-height: 1.2; margin-bottom: 16px; }
+    .hero p { font-size: 17px; color: #e2e8f0; margin-bottom: 24px; }
 
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
+    /* Форма на головному екрані */
+    .lead-box {
+      background: #ffffff;
+      color: #1e293b;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
-
-    .form-control {
+    .lead-box h3 { color: #093154; margin-bottom: 6px; font-size: 20px; }
+    .lead-box p { color: #64748b; font-size: 13px; margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
       width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #f8fafc;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: var(--white);
-    }
-
-    /* Секції */
-    section {
-      padding: 72px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 44px auto;
-    }
-
-    .section-header h2 {
-      font-size: 32px;
-      color: var(--primary-dark);
-      margin-bottom: 12px;
-      font-weight: 800;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    /* Фільтри каталогу */
-    .filter-tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .tab-btn {
-      padding: 9px 18px;
-      border-radius: 50px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--text);
-      font-weight: 600;
       font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
+      font-family: inherit;
     }
 
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--primary);
-      color: var(--white);
-      border-color: var(--primary);
-    }
+    /* Секції та картки */
+    section { padding: 56px 0; }
+    .sec-title { text-align: center; font-size: 28px; color: #093154; margin-bottom: 10px; }
+    .sec-sub { text-align: center; color: #64748b; margin-bottom: 36px; }
 
-    /* Сітка товарів з сучасними фото */
-    .catalog-grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 26px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
     }
-
-    .product-card {
-      background: var(--white);
-      border-radius: 16px;
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s;
     }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .product-img-wrap {
-      height: 220px;
+    .card-img {
       width: 100%;
-      overflow: hidden;
-      position: relative;
-      background-color: #e2e8f0;
-    }
-
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
+      height: 210px;
       object-fit: cover;
-      transition: transform 0.4s ease;
+      background: #cbd5e1;
+      display: block;
     }
-
-    .product-card:hover .product-img-wrap img {
-      transform: scale(1.05);
-    }
-
-    .product-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: rgba(15, 76, 129, 0.92);
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 6px;
-      z-index: 2;
-    }
-
-    .product-badge.hit {
-      background: var(--accent);
-      color: #1e293b;
-    }
-
-    .product-body {
-      padding: 22px;
+    .card-body {
+      padding: 20px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-
-    .product-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .product-desc {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .product-specs {
-      list-style: none;
-      margin: 14px 0 18px 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .product-specs li {
-      padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .product-specs li strong {
-      color: var(--text);
-      text-align: right;
-    }
-
-    .product-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .price-block span {
-      display: block;
+    .tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
       font-size: 12px;
-      color: var(--muted);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+    .card h3 { font-size: 19px; color: #093154; margin-bottom: 8px; }
+    .card ul { list-style: none; margin-bottom: 18px; font-size: 14px; color: #475569; }
+    .card ul li { padding: 5px 0; border-bottom: 1px dashed #e2e8f0; }
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .price { font-size: 19px; font-weight: 800; color: #0f4c81; }
+
+    /* Бренди */
+    .brands {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .brand {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #093154;
     }
 
-    .price-block strong {
-      font-size: 20px;
-      color: var(--primary);
+    /* Підвал */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 32px 0;
+      font-size: 14px;
     }
+    footer a { color: #38bdf8; font-weight: 600; }
 
-    /* Галерея виконаних робіт */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
     }
+  </style>
+</head>
+<body>
 
-    .gallery-item {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      height: 240px;
-      box-shadow: var(--shadow);
-    }
+  <header>
+    <div class="container header-flex">
+      <div class="logo">
+        Вікна & Двері Кам'янське
+        <small>Правий берег • Замір, доставка та монтаж</small>
+      </div>
+      <a href="https://t.me" target="_blank" class="btn-tg">
+        Написати в Telegram
+      </a>
+    </div>
+  </header>
 
-    .gallery-item img {
-      width: 100%;
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">📍 м. Кам'янське — працюємо по всьому Правому берегу</span>
+        <h1>Сучасні вікна та двері всіх марок і на будь-який бюджет</h1>
+        <p>Підберемо оптимальне рішення: від доступних стандартних вікон до теплих енергозберігаючих систем та надійних вхідних дверей. Безкоштовний замір і монтаж за ДСТУ.</p>
+        <a href="https://t.me" target="_blank" class="btn-tg" style="font-size: 16px; padding: 14px 26px;">
+          Дізнатися ціну у @KaterinaBakhrutdinova
+        </a>
+      </div>
+
+      <div class="lead-box">
+        <h3>Швидкий прорахунок у Telegram</h3>
+        <p>Оберіть параметри — повідомлення сформується автоматично.</p>
+        <div class="field">
+          <label>Що вас цікавить?</label>
+          <select id="itemType">
+            <option value="Металопластикові вікна">Металопластикові вікна</option>
+            <option value="Скління балкона / лоджії">Скління балкона / лоджії</option>
+            <option value="Вхідні металеві двері">Вхідні металеві двері</option>
+            <option value="Міжкімнатні двері">Міжкімнатні двері</option>
+            <option value="Комплексне замовлення">Комплексне замовлення</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ціновий сегмент</label>
+          <select id="budgetType">
+            <option value="Економ / Бюджетний">Економ / Бюджетний</option>
+            <option value="Стандарт / Оптимальний" selected>Стандарт / Оптимальний</option>
+            <option value="Преміум / Теплий">Преміум / Теплий</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Район або приблизні розміри</label>
+          <input type="text" id="details" placeholder="Наприклад: Черемушки, 2 вікна на кухню і в зал">
+        </div>
+        <button type="button" class="btn-tg" style="width: 100%;" onclick="sendOrder()">
+          Надіслати запит менеджеру
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="sec-title">Каталог рішень під будь-який гаманець</h2>
+      <p class="sec-sub">Працюємо з усіма популярними профілями та дверними фабриками України та Європи</p>
+
+      <div class="grid-3">
+        <!-- Картка 1 -->
+        <div class="card">
+          <img class="card-img" src="https://unsplash.com" alt="Сучасні металопластикові вікна">
+          <div class="card-body">
+            <div>
+              <span class="tag">Економ / Стандарт / Преміум</span>
+              <h3>Металопластикові вікна</h3>
+              <ul>
+                <li>• 4-, 5- та 6-камерні профільні системи</li>
+                <li>• Одно- та двокамерні енергозберігаючі склопакети</li>
+                <li>• Ламінація під дерево або антрацит</li>
+                <li>• Підвіконня, відливи та москітні сітки</li>
+              </ul>
+            </div>
+            <div class="card-bottom">
+              <span class="price">від 4 800 грн</span>
+              <a href="https://t.me" target="_blank" class="btn-tg">Розрахувати</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Картка 2 -->
+        <div class="card">
+          <img class="card-img" src="https://unsplash.com" alt="Вхідні та міжкімнатні двері">
+          <div class="card-body">
+            <div>
+              <span class="tag">Усі цінові категорії</span>
+              <h3>Вхідні та міжкімнатні двері</h3>
+              <ul>
+                <li>• Надійні бронедвері у квартиру та дім (терморозрив)</li>
+                <li>• Міжкімнатні двері: екошпон, ПВХ, емаль, масив</li>
+                <li>• Надійні замки Kale, Securemme, Mottura</li>
+                <li>• Професійний монтаж під ключ</li>
+              </ul>
+            </div>
+            <div class="card-bottom">
+              <span class="price">від 2 900 грн</span>
+              <a href="https://t.me" target="_blank" class="btn-tg">Підібрати</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Картка 3 -->
+        <div class="card">
+          <img class="card-img" src="https://unsplash.com" alt="Скління балконів та лоджій">
+          <div class="card-body">
+            <div>
+              <span class="tag">Під ключ • Правий берег</span>
+              <h3>Скління балконів та лоджій</h3>
+              <ul>
+                <li>• Балконні блоки, Г- та П-подібні конструкції</li>
+                <li>• Французькі балкони від підлоги до стелі</li>
+                <li>• Козирки, розширювачі під утеплення</li>
+                <li>• Безкоштовний замір по Правому берегу</li>
+              </ul>
+            </div>
