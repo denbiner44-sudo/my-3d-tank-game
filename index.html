@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Окна и двери в Каменском (Правый берег) — Все марки и цены</title>
+  <title>Вікна та двері у Кам'янському (Правий берег) — Усі марки та ціни</title>
   <style>
     :root {
-      --primary: #0f4c81;       /* Глубокий синий (надежность) */
+      --primary: #0f4c81;
       --primary-dark: #093154;
-      --tg-color: #24A1DE;      /* Фирменный цвет Telegram */
+      --tg-color: #24A1DE;
       --tg-hover: #1b87bc;
-      --accent: #f59e0b;        /* Теплый янтарный акцент */
+      --accent: #f59e0b;
       --bg: #f4f6f9;
       --card-bg: #ffffff;
       --text: #1e293b;
@@ -89,7 +89,7 @@
       transform: translateY(-1px);
     }
 
-    /* Первый экран (Hero) */
+    /* Головний екран (Hero) */
     .hero {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: #ffffff;
@@ -129,7 +129,7 @@
       box-shadow: 0 8px 20px rgba(36, 161, 222, 0.35);
     }
 
-    /* Блоки преимуществ и категорий */
+    /* Блоки переваг та категорій */
     section {
       padding: 56px 0;
     }
@@ -159,12 +159,25 @@
     .card {
       background: var(--card-bg);
       border-radius: 12px;
-      padding: 28px;
+      padding: 24px;
       border: 1px solid var(--border);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    /* Блок із зображеннями вікон і дверей */
+    .card-visual {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      padding: 12px;
     }
 
     .card h3 {
@@ -195,11 +208,11 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 14px;
-      margin-bottom: 16px;
+      font-size: 13px;
+      margin-bottom: 12px;
     }
 
-    /* Марки и бренды */
+    /* Марки та бренди */
     .brands-box {
       background: #ffffff;
       border-radius: 12px;
@@ -226,7 +239,7 @@
       font-size: 15px;
     }
 
-    /* Форма быстрой отправки в Telegram */
+    /* Форма швидкої відправки в Telegram */
     .calc-box {
       background: var(--primary-dark);
       color: #ffffff;
@@ -289,7 +302,7 @@
       border: none;
     }
 
-    /* Подвал */
+    /* Підвал */
     footer {
       background: #1e293b;
       color: #cbd5e1;
@@ -310,92 +323,68 @@
   <header>
     <div class="container header-inner">
       <div class="logo">
-        Окна & Двери Каменское
-        <span>Правый берег • Замер, доставка и монтаж</span>
+        Вікна & Двері Кам'янське
+        <span>Правий берег • Замір, доставка та монтаж</span>
       </div>
       <a href="https://t.me" target="_blank" class="btn-tg">
-        Написать в Telegram
+        Написати в Telegram
       </a>
     </div>
   </header>
 
-  <!-- Главный экран -->
+  <!-- Головний екран -->
   <section class="hero">
     <div class="container">
-      <div class="location-badge">📍 г. Каменское — работаем по всему Правому берегу</div>
-      <h1>Окна и двери всех марок и на любой бюджет</h1>
-      <p>Подберем оптимальный вариант: от доступных стандартных решений до теплых энергосберегающих систем и надежных входных дверей. Бесплатная консультация и точный просчет.</p>
+      <div class="location-badge">📍 м. Кам'янське — працюємо по всьому Правому берегу</div>
+      <h1>Вікна та двері всіх марок і на будь-який бюджет</h1>
+      <p>Підберемо оптимальний варіант: від доступних стандартних рішень до теплих енергозберігаючих систем та надійних вхідних дверей. Безкоштовна консультація і точний прорахунок.</p>
       <a href="https://t.me" target="_blank" class="btn-tg hero-btn">
-        Узнать цену у @KaterinaBakhrutdinova
+        Дізнатися ціну у @KaterinaBakhrutdinova
       </a>
     </div>
   </section>
 
-  <!-- Категории и ценовые сегменты -->
+  <!-- Категорії та цінові сегменти -->
   <section>
     <div class="container">
-      <h2 class="section-title">Решения под любую задачу и кошелек</h2>
-      <p class="section-subtitle">Не переплачивайте за лишние опции — поможем выбрать именно то, что подходит для вашей квартиры, дома или балкона.</p>
+      <h2 class="section-title">Рішення під будь-яке завдання та гаманець</h2>
+      <p class="section-subtitle">Не переплачуйте за зайві опції — допоможемо обрати саме те, що підходить для вашої квартири, будинку чи балкона.</p>
 
       <div class="grid-3">
-        <!-- Карточка 1 -->
+        <!-- Картка 1: Металопластикові вікна -->
         <div class="card">
           <div>
-            <span class="price-tag">Сегмент: Эконом / Стандарт</span>
-            <h3>Металлопластиковые окна</h3>
+            <div class="card-visual">
+              <!-- Векторне зображення двостулкового вікна -->
+              <svg width="150" height="140" viewBox="0 0 150 140" fill="none" xmlns="http://w3.org">
+                <!-- Підвіконня -->
+                <rect x="12" y="122" width="126" height="8" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+                <!-- Зовнішня рама -->
+                <rect x="20" y="10" width="110" height="112" rx="4" fill="#ffffff" stroke="#0f4c81" stroke-width="3"/>
+                <!-- Ліва глуха стулка -->
+                <rect x="28" y="18" width="44" height="96" fill="#bae6fd" stroke="#0f4c81" stroke-width="2"/>
+                <line x1="35" y1="28" x2="55" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                <line x1="35" y1="42" x2="48" y2="55" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <!-- Права поворотно-відкидна стулка -->
+                <rect x="78" y="18" width="44" height="96" fill="#e0f2fe" stroke="#0f4c81" stroke-width="2"/>
+                <!-- Лінії відкривання -->
+                <polyline points="122,18 78,66 122,114" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <polyline points="78,114 100,18 122,114" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <!-- Ручка вікна -->
+                <rect x="81" y="60" width="4" height="14" rx="2" fill="#0f4c81"/>
+              </svg>
+            </div>
+            <span class="price-tag">Сегмент: Економ / Стандарт</span>
+            <h3>Металопластикові вікна</h3>
             <ul>
-              <li>• Однокамерные и двухкамерные стеклопакеты</li>
-              <li>• Проверенные украинские и европейские профили</li>
-              <li>• Остекление балконов, лоджий, квартир и дач</li>
-              <li>• Москитные сетки, отливы, подоконники</li>
+              <li>• Однокамерні та двокамерні склопакети</li>
+              <li>• Перевірені українські та європейські профілі</li>
+              <li>• Скління балконів, лоджій, квартир і дач</li>
+              <li>• Москітні сітки, відливи, підвіконня</li>
             </ul>
           </div>
           <a href="https://t.me" target="_blank" class="btn-tg" style="justify-content: center;">
-            Запросить расчет окон
+            Замовити розрахунок вікон
           </a>
         </div>
 
-        <!-- Карточка 2 -->
-        <div class="card">
-          <div>
-            <span class="price-tag">Сегмент: Все ценовые категории</span>
-            <h3>Входные и межкомнатные двери</h3>
-            <ul>
-              <li>• Надежные металлические двери в квартиру и частный дом</li>
-              <li>• Межкомнатные двери: экошпон, ПВХ, массив, стекло</li>
-              <li>• Качественные замки и фурнитура</li>
-              <li>• Подбор под нестандартные проемы</li>
-            </ul>
-          </div>
-          <a href="https://t.me" target="_blank" class="btn-tg" style="justify-content: center;">
-            Подобрать двери
-          </a>
-        </div>
-
-        <!-- Карточка 3 -->
-        <div class="card">
-          <div>
-            <span class="price-tag">Сегмент: Комфорт / Премиум</span>
-            <h3>Теплые системы и установка</h3>
-            <ul>
-              <li>• Энергосберегающие и мультифункциональные стекла</li>
-              <li>• 5-, 6- и 7-камерные профильные системы</li>
-              <li>• Аккуратный демонтаж и монтаж по ДСТУ</li>
-              <li>• Выезд на замер по Правому берегу Каменского</li>
-            </ul>
-          </div>
-          <a href="https://t.me" target="_blank" class="btn-tg" style="justify-content: center;">
-            Записаться на замер
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Блок с марками -->
-  <section style="padding-top: 0;">
-    <div class="container">
-      <div class="brands-box">
-        <h2 class="section-title" style="font-size: 24px;">Работаем со всеми популярными марками</h2>
-        <p style="color: var(--muted); font-size: 15px;">Подберем профиль и фурнитуру под ваш бюджет — от практичных бюджетных линеек до премиум-класса:</p>
-        <div class="brands-list">
