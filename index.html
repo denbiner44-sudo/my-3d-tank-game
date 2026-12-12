@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вікна та двері у Кам'янському (Правий берег) — Усі марки та ціни</title>
+  <title>Вікна & Двері Кам'янське (Правий берег) — Продаж, замір та монтаж під ключ</title>
   <style>
     :root {
       --primary: #0f4c81;
       --primary-dark: #093154;
-      --tg-color: #24A1DE;
+      --primary-light: #e0f2fe;
+      --tg: #24A1DE;
       --tg-hover: #1b87bc;
       --accent: #f59e0b;
-      --bg: #f4f6f9;
-      --card-bg: #ffffff;
+      --accent-hover: #d97706;
+      --bg: #f8fafc;
+      --white: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 76, 129, 0.08);
     }
 
     * {
@@ -24,8 +27,12 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -35,17 +42,39 @@
       text-decoration: none;
     }
 
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
     .container {
-      max-width: 1080px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
+    /* Верхня панель */
+    .top-bar {
+      background: var(--primary-dark);
+      color: #e2e8f0;
+      font-size: 13px;
+      padding: 9px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     /* Шапка */
     header {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+      padding: 14px 0;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -55,336 +84,399 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 16px;
     }
 
     .logo {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .logo span {
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .logo-text strong {
       display: block;
+      font-size: 18px;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .logo-text span {
       font-size: 12px;
-      font-weight: 400;
       color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
     }
 
     .btn-tg {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      background-color: var(--tg-color);
-      color: #ffffff;
+      background-color: var(--tg);
+      color: var(--white);
       font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 8px;
-      transition: background 0.2s, transform 0.1s;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.2s;
     }
 
     .btn-tg:hover {
       background-color: var(--tg-hover);
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(36, 161, 222, 0.3);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.25);
     }
 
     /* Головний екран (Hero) */
     .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      padding: 64px 0;
-      text-align: center;
+      position: relative;
+      background: linear-gradient(105deg, rgba(9, 49, 84, 0.92) 0%, rgba(15, 76, 129, 0.84) 55%, rgba(15, 76, 129, 0.72) 100%),
+                  url('https://unsplash.com') center/cover no-repeat;
+      color: var(--white);
+      padding: 76px 0;
     }
 
-    .location-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
       padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 14px;
-      margin-bottom: 16px;
-      font-weight: 500;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: 36px;
-      line-height: 1.25;
-      margin-bottom: 16px;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
+      font-size: 40px;
+      line-height: 1.18;
+      margin-bottom: 18px;
+      font-weight: 800;
     }
 
     .hero p {
-      font-size: 18px;
-      opacity: 0.9;
-      max-width: 680px;
-      margin: 0 auto 32px auto;
+      font-size: 17px;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+      max-width: 580px;
     }
 
-    .hero-btn {
-      font-size: 18px;
-      padding: 16px 32px;
-      box-shadow: 0 8px 20px rgba(36, 161, 222, 0.35);
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
     }
 
-    /* Блоки переваг та категорій */
+    .hero-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 22px;
+    }
+
+    .hero-feat strong {
+      display: block;
+      font-size: 20px;
+      color: #fbbf24;
+    }
+
+    .hero-feat span {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    /* Картка швидкого виклику замірника в Hero */
+    .hero-card {
+      background: var(--white);
+      color: var(--text);
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-card h3 {
+      font-size: 21px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #f8fafc;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--white);
+    }
+
+    /* Секції */
     section {
-      padding: 56px 0;
+      padding: 72px 0;
     }
 
-    .section-title {
+    .section-header {
       text-align: center;
-      font-size: 28px;
+      max-width: 680px;
+      margin: 0 auto 44px auto;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
       color: var(--primary-dark);
       margin-bottom: 12px;
+      font-weight: 800;
     }
 
-    .section-subtitle {
-      text-align: center;
+    .section-header p {
       color: var(--muted);
-      margin-bottom: 40px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
+      font-size: 16px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+    /* Фільтри каталогу */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
     }
 
-    .card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      padding: 24px;
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 50px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      background: var(--white);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    /* Сітка товарів з сучасними фото */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 26px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-img-wrap {
+      height: 220px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      background-color: #e2e8f0;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 76, 129, 0.92);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .product-badge.hit {
+      background: var(--accent);
+      color: #1e293b;
+    }
+
+    .product-body {
+      padding: 22px;
+      flex-grow: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    /* Блок із зображеннями вікон і дверей */
-    .card-visual {
-      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      height: 170px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-      padding: 12px;
+    .product-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
     }
 
-    .card h3 {
-      font-size: 20px;
-      color: var(--primary);
-      margin-bottom: 12px;
+    .product-desc {
+      font-size: 14px;
+      color: var(--muted);
     }
 
-    .card ul {
+    .product-specs {
       list-style: none;
-      margin-bottom: 20px;
+      margin: 14px 0 18px 0;
+      font-size: 14px;
+      color: var(--muted);
     }
 
-    .card ul li {
+    .product-specs li {
       padding: 6px 0;
       border-bottom: 1px dashed var(--border);
-      font-size: 15px;
-    }
-
-    .card ul li:last-child {
-      border-bottom: none;
-    }
-
-    .price-tag {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-
-    /* Марки та бренди */
-    .brands-box {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 32px;
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .brands-list {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 20px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .brand-pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-weight: 600;
+    .product-specs li strong {
       color: var(--text);
-      font-size: 15px;
+      text-align: right;
     }
 
-    /* Форма швидкої відправки в Telegram */
-    .calc-box {
-      background: var(--primary-dark);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 40px 32px;
-      max-width: 720px;
-      margin: 0 auto;
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .calc-box h2 {
-      text-align: center;
-      margin-bottom: 10px;
-      font-size: 26px;
+    .price-block span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .calc-box p {
-      text-align: center;
-      opacity: 0.85;
-      margin-bottom: 24px;
-      font-size: 15px;
+    .price-block strong {
+      font-size: 20px;
+      color: var(--primary);
     }
 
-    .form-grid {
+    /* Галерея виконаних робіт */
+    .gallery-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
 
-    @media (max-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 28px;
-      }
+    .gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 240px;
+      box-shadow: var(--shadow);
     }
 
-    select, input, textarea {
+    .gallery-item img {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: none;
-      font-size: 15px;
-      font-family: inherit;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 80px;
-      margin-bottom: 16px;
-    }
-
-    .btn-submit {
-      width: 100%;
-      justify-content: center;
-      font-size: 16px;
-      padding: 14px;
-      cursor: pointer;
-      border: none;
-    }
-
-    /* Підвал */
-    footer {
-      background: #1e293b;
-      color: #cbd5e1;
-      padding: 32px 0;
-      text-align: center;
-      font-size: 14px;
-    }
-
-    footer a {
-      color: #38bdf8;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Шапка -->
-  <header>
-    <div class="container header-inner">
-      <div class="logo">
-        Вікна & Двері Кам'янське
-        <span>Правий берег • Замір, доставка та монтаж</span>
-      </div>
-      <a href="https://t.me" target="_blank" class="btn-tg">
-        Написати в Telegram
-      </a>
-    </div>
-  </header>
-
-  <!-- Головний екран -->
-  <section class="hero">
-    <div class="container">
-      <div class="location-badge">📍 м. Кам'янське — працюємо по всьому Правому берегу</div>
-      <h1>Вікна та двері всіх марок і на будь-який бюджет</h1>
-      <p>Підберемо оптимальний варіант: від доступних стандартних рішень до теплих енергозберігаючих систем та надійних вхідних дверей. Безкоштовна консультація і точний прорахунок.</p>
-      <a href="https://t.me" target="_blank" class="btn-tg hero-btn">
-        Дізнатися ціну у @KaterinaBakhrutdinova
-      </a>
-    </div>
-  </section>
-
-  <!-- Категорії та цінові сегменти -->
-  <section>
-    <div class="container">
-      <h2 class="section-title">Рішення під будь-яке завдання та гаманець</h2>
-      <p class="section-subtitle">Не переплачуйте за зайві опції — допоможемо обрати саме те, що підходить для вашої квартири, будинку чи балкона.</p>
-
-      <div class="grid-3">
-        <!-- Картка 1: Металопластикові вікна -->
-        <div class="card">
-          <div>
-            <div class="card-visual">
-              <!-- Векторне зображення двостулкового вікна -->
-              <svg width="150" height="140" viewBox="0 0 150 140" fill="none" xmlns="http://w3.org">
-                <!-- Підвіконня -->
-                <rect x="12" y="122" width="126" height="8" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
-                <!-- Зовнішня рама -->
-                <rect x="20" y="10" width="110" height="112" rx="4" fill="#ffffff" stroke="#0f4c81" stroke-width="3"/>
-                <!-- Ліва глуха стулка -->
-                <rect x="28" y="18" width="44" height="96" fill="#bae6fd" stroke="#0f4c81" stroke-width="2"/>
-                <line x1="35" y1="28" x2="55" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-                <line x1="35" y1="42" x2="48" y2="55" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-                <!-- Права поворотно-відкидна стулка -->
-                <rect x="78" y="18" width="44" height="96" fill="#e0f2fe" stroke="#0f4c81" stroke-width="2"/>
-                <!-- Лінії відкривання -->
-                <polyline points="122,18 78,66 122,114" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3"/>
-                <polyline points="78,114 100,18 122,114" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3"/>
-                <!-- Ручка вікна -->
-                <rect x="81" y="60" width="4" height="14" rx="2" fill="#0f4c81"/>
-              </svg>
-            </div>
-            <span class="price-tag">Сегмент: Економ / Стандарт</span>
-            <h3>Металопластикові вікна</h3>
-            <ul>
-              <li>• Однокамерні та двокамерні склопакети</li>
-              <li>• Перевірені українські та європейські профілі</li>
-              <li>• Скління балконів, лоджій, квартир і дач</li>
-              <li>• Москітні сітки, відливи, підвіконня</li>
-            </ul>
-          </div>
-          <a href="https://t.me" target="_blank" class="btn-tg" style="justify-content: center;">
-            Замовити розрахунок вікон
-          </a>
-        </div>
-
