@@ -1,289 +1,316 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вікна & Двері Кам'янське (Правий берег) — Усі марки та ціни</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-      background-color: #f1f5f9;
-      color: #1e293b;
-      line-height: 1.5;
-    }
-    a { text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-    /* Шапка */
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 15px 0;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .header-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .logo { font-size: 20px; font-weight: 800; color: #0f4c81; }
-    .logo small { display: block; font-size: 12px; font-weight: 400; color: #64748b; }
-
-    .btn-tg {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #24A1DE;
-      color: #ffffff;
-      font-weight: 600;
-      padding: 11px 20px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      font-size: 15px;
-      transition: background 0.2s;
-    }
-    .btn-tg:hover { background: #1c88bd; }
-
-    /* Головний екран */
-    .hero {
-      background: linear-gradient(135deg, #093154 0%, #0f4c81 100%);
-      color: #ffffff;
-      padding: 60px 0;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.25);
-      color: #fde68a;
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    .hero h1 { font-size: 36px; line-height: 1.2; margin-bottom: 16px; }
-    .hero p { font-size: 17px; color: #e2e8f0; margin-bottom: 24px; }
-
-    /* Форма на головному екрані */
-    .lead-box {
-      background: #ffffff;
-      color: #1e293b;
-      padding: 24px;
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-    }
-    .lead-box h3 { color: #093154; margin-bottom: 6px; font-size: 20px; }
-    .lead-box p { color: #64748b; font-size: 13px; margin-bottom: 14px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-    .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    /* Секції та картки */
-    section { padding: 56px 0; }
-    .sec-title { text-align: center; font-size: 28px; color: #093154; margin-bottom: 10px; }
-    .sec-sub { text-align: center; color: #64748b; margin-bottom: 36px; }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: #ffffff;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-direction: column;
-    }
-    .card-visual {
-      width: 100%;
-      height: 210px;
-      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 16px;
-    }
-    .card-body {
-      padding: 20px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .tag {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-      align-self: flex-start;
-    }
-    .card h3 { font-size: 19px; color: #093154; margin-bottom: 8px; }
-    .card ul { list-style: none; margin-bottom: 18px; font-size: 14px; color: #475569; }
-    .card ul li { padding: 5px 0; border-bottom: 1px dashed #e2e8f0; }
-    .card-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid #e2e8f0;
-    }
-    .price { font-size: 19px; font-weight: 800; color: #0f4c81; }
-
-    /* Бренди */
-    .brands {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .brand {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 700;
-      color: #093154;
-    }
-
-    /* Підвал */
-    footer {
-      background: #0f172a;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 32px 0;
-      font-size: 14px;
-    }
-    footer a { color: #38bdf8; font-weight: 600; }
-
-    @media (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 28px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>VIKNAPRO — Вікна та балкони Кам'янське</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#24364a;background:#fff}
+:root{--blue:#0878cb;--dark:#102b46;--pale:#eff7ff}
+.container{max-width:1150px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 2px 15px #0001}
+.nav{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:900;color:var(--dark)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:22px;font-size:14px;font-weight:bold}
+nav a,.contact a{text-decoration:none;color:inherit}
+nav a:hover{color:var(--blue)}
+.call,.btn{background:var(--blue);color:white!important;padding:14px 20px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;border:0}
+.hero{min-height:570px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#081d34ed,#102b4690),url('https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1800') center/cover}
+.hero-content{max-width:700px;padding:85px 0}
+.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff60;padding:10px 16px;border-radius:30px;margin-bottom:22px;font-size:13px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.08;margin-bottom:22px}
+h1 span{color:#67c7ff}
+.hero p{font-size:18px;line-height:1.7;margin-bottom:30px;color:#e4eff8}
+.btn2{border:1px solid white;background:transparent;margin-left:10px}
+section{padding:80px 0}
+.heading{text-align:center;margin-bottom:42px}
+.heading small{color:var(--blue);font-weight:bold;letter-spacing:2px}
+.heading h2{font-size:34px;color:var(--dark);margin:13px 0}
+.heading p{color:#8290a0;line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:-40px;position:relative}
+.feature{background:white;padding:25px 15px;text-align:center;border-radius:12px;box-shadow:0 7px 30px #102b4615}
+.feature i{font-style:normal;font-size:30px}
+.feature h3{margin:12px 0 8px;color:var(--dark);font-size:16px}
+.feature p{font-size:13px;color:#8190a0}
+.gray{background:#f5f9fd}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 5px 25px #0000000c}
+.card img{width:100%;height:225px;object-fit:cover;display:block;background:#e4eff8}
+.card-content{padding:23px}
+.card h3{color:var(--dark);font-size:21px;margin-bottom:12px}
+.card p{color:#78899a;font-size:14px;line-height:1.7;margin-bottom:17px}
+.card a{color:var(--blue);font-weight:bold;text-decoration:none}
+.calculator{background:linear-gradient(140deg,#edf6ff,#fff)}
+.calc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:start}
+.panel{background:white;border-radius:15px;padding:28px;box-shadow:0 7px 30px #0000000c}
+.panel h3{font-size:21px;color:var(--dark);margin-bottom:23px}
+.field{margin-bottom:18px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px;color:#43566a}
+input,select{width:100%;padding:14px;border:1px solid #dce5ee;border-radius:8px;background:white;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.check{display:flex;align-items:center;gap:8px;font-weight:normal}
+.check input{width:17px;height:17px;accent-color:var(--blue)}
+.pricebox{background:#edf6ff;padding:23px;border-radius:12px;margin-bottom:20px}
+.pricebox small{color:#8191a2}
+.price{font-size:36px;font-weight:900;color:var(--blue);margin:9px 0}
+.line{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f4;font-size:14px}
+.line strong{text-align:right}
+.full{width:100%;text-align:center;margin-top:22px;cursor:pointer}
+.note{font-size:12px;line-height:1.6;color:#8795a4;margin-top:15px}
+.gallery{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:210px 210px;gap:13px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:12px;background:#e4eff8}
+.gallery img:first-child{grid-row:span 2}
+.dark{background:var(--dark);color:white}
+.dark .heading h2{color:white}
+.dark .heading p{color:#bdcada}
+.advantages{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.adv b{font-size:42px;color:#65c5ff}
+.adv h3{margin:12px 0}
+.adv p{color:#bdcada;line-height:1.7;font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.contactbox{padding:30px;background:white;border-radius:13px}
+.contactbox h3{font-size:24px;color:var(--dark);margin-bottom:20px}
+.contactbox p{padding:14px 0;border-bottom:1px solid #eee;line-height:1.6}
+.contactbox strong{color:var(--blue);display:block;font-size:13px}
+.map{background:#e5f1fb;border-radius:13px;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;min-height:270px}
+footer{background:#081c30;color:#b9c8d7;padding:35px 0;text-align:center;line-height:2;font-size:13px}
+footer strong{color:white}
+.mobilebar{display:none}
+@media(max-width:800px){
+nav{display:none}
+.features{grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:1fr 1fr}
+.calc-grid{grid-template-columns:1fr}
+.contact{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+.nav{height:65px}
+.logo{font-size:21px}
+.call{padding:11px;font-size:12px}
+.hero{min-height:520px}
+.hero-content{padding:60px 0}
+.hero p{font-size:15px}
+section{padding:60px 0}
+.heading h2{font-size:27px}
+.cards{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px 140px;gap:8px}
+.gallery img:first-child{grid-row:auto}
+.advantages{grid-template-columns:1fr}
+.panel{padding:19px}
+.price{font-size:30px}
+.btn2{margin:12px 0 0}
+}
+</style>
 </head>
 <body>
 
-  <header>
-    <div class="container header-flex">
-      <div class="logo">
-        Вікна & Двері Кам'янське
-        <small>Правий берег • Замір, доставка та монтаж</small>
-      </div>
-      <a href="https://t.me" target="_blank" class="btn-tg">
-        Написати в Telegram
-      </a>
-    </div>
-  </header>
+<header>
+<div class="container nav">
+<div class="logo">VIKNA<span>PRO</span></div>
+<nav>
+<a href="#services">Послуги</a>
+<a href="#calculator">Калькулятор</a>
+<a href="#gallery">Галерея</a>
+<a href="#contacts">Контакти</a>
+</nav>
+<a class="call" href="tel:+380000000000">☎ Зателефонувати</a>
+</div>
+</header>
 
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">📍 м. Кам'янське — працюємо по всьому Правому берегу</span>
-        <h1>Сучасні вікна та двері всіх марок і на будь-який бюджет</h1>
-        <p>Підберемо оптимальне рішення: від доступних стандартних вікон до теплих енергозберігаючих систем та надійних вхідних дверей. Безкоштовний замір і монтаж за ДСТУ.</p>
-        <a href="https://t.me" target="_blank" class="btn-tg" style="font-size: 16px; padding: 14px 26px;">
-          Дізнатися ціну у @KaterinaBakhrutdinova
-        </a>
-      </div>
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="pill">КАМ'ЯНСЬКЕ · ПРАВИЙ БЕРЕГ</div>
+<h1>Ваш дім починається з <span>якісних вікон!</span></h1>
+<p>Металопластикові вікна, балкони та панорамне скління. Допомагаємо створювати тепло, тишу та затишок у вашій оселі.</p>
+<a href="#calculator" class="btn">Розрахувати вартість →</a>
+<a href="#contacts" class="btn btn2">Зв'язатися з нами</a>
+</div>
+</div>
+</section>
 
-      <div class="lead-box">
-        <h3>Швидкий прорахунок у Telegram</h3>
-        <p>Оберіть параметри — повідомлення сформується автоматично.</p>
-        <div class="field">
-          <label>Що вас цікавить?</label>
-          <select id="itemType">
-            <option value="Металопластикові вікна">Металопластикові вікна</option>
-            <option value="Скління балкона / лоджії">Скління балкона / лоджії</option>
-            <option value="Вхідні металеві двері">Вхідні металеві двері</option>
-            <option value="Міжкімнатні двері">Міжкімнатні двері</option>
-            <option value="Комплексне замовлення">Комплексне замовлення</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Ціновий сегмент</label>
-          <select id="budgetType">
-            <option value="Економ / Бюджетний">Економ / Бюджетний</option>
-            <option value="Стандарт / Оптимальний" selected>Стандарт / Оптимальний</option>
-            <option value="Преміум / Теплий">Преміум / Теплий</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Район або приблизні розміри</label>
-          <input type="text" id="details" placeholder="Наприклад: Черемушки, 2 вікна на кухню і в зал">
-        </div>
-        <button type="button" class="btn-tg" style="width: 100%;" onclick="sendOrder()">
-          Надіслати запит менеджеру
-        </button>
-      </div>
-    </div>
-  </section>
+<div class="container">
+<div class="features">
+<div class="feature"><i>🏠</i><h3>Якісні вікна</h3><p>Сучасні профільні системи</p></div>
+<div class="feature"><i>🔧</i><h3>Монтаж</h3><p>Професійне встановлення</p></div>
+<div class="feature"><i>📐</i><h3>Заміри</h3><p>Індивідуальний підхід</p></div>
+<div class="feature"><i>🤝</i><h3>Консультація</h3><p>Допомога з вибором</p></div>
+</div>
+</div>
 
-  <section>
-    <div class="container">
-      <h2 class="sec-title">Каталог рішень під будь-який гаманець</h2>
-      <p class="sec-sub">Працюємо з усіма популярними профілями та дверними фабриками України та Європи</p>
+<section class="gray" id="services">
+<div class="container">
+<div class="heading"><small>НАШІ ПОСЛУГИ</small><h2>Що ми пропонуємо?</h2><p>Рішення для квартир, приватних будинків та офісів.</p></div>
+<div class="cards">
+<div class="card">
+<img src="https://images.pexels.com/photos/2079249/pexels-photo-2079249.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Сучасні вікна" onerror="this.src='https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=900'">
+<div class="card-content"><h3>Металопластикові вікна</h3><p>Енергоефективні вікна для збереження тепла та захисту від шуму.</p><a href="#calculator">Розрахувати →</a></div>
+</div>
+<div class="card">
+<img src="https://images.pexels.com/photos/4846101/pexels-photo-4846101.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Балкон">
+<div class="card-content"><h3>Скління балконів</h3><p>Оновлення балконів, сучасне скління та облаштування простору.</p><a href="#calculator">Розрахувати →</a></div>
+</div>
+<div class="card">
+<img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Панорамне скління">
+<div class="card-content"><h3>Панорамне скління</h3><p>Більше світла, простору та сучасний вигляд вашого помешкання.</p><a href="#calculator">Розрахувати →</a></div>
+</div>
+</div>
+</div>
+</section>
 
-      <div class="grid-3">
-        <!-- Картка 1: Вікна -->
-        <div class="card">
-          <div class="card-visual">
-            <svg width="190" height="170" viewBox="0 0 190 170" fill="none" xmlns="http://w3.org">
-              <rect x="10" y="150" width="170" height="10" rx="4" fill="#94a3b8"/>
-              <rect x="20" y="12" width="150" height="138" rx="6" fill="#ffffff" stroke="#0f4c81" stroke-width="4"/>
-              <rect x="30" y="22" width="60" height="118" fill="#bae6fd" stroke="#0f4c81" stroke-width="2.5"/>
-              <line x1="40" y1="35" x2="68" y2="63" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
-              <line x1="40" y1="54" x2="58" y2="72" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-              <rect x="100" y="22" width="60" height="118" fill="#e0f2fe" stroke="#0f4c81" stroke-width="2.5"/>
-              <polyline points="160,22 100,81 160,140" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <polyline points="100,140 130,22 160,140" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <rect x="104" y="72" width="5" height="18" rx="2.5" fill="#0f4c81"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="tag">Економ / Стандарт / Преміум</span>
-              <h3>Металопластикові вікна</h3>
-              <ul>
-                <li>• 4-, 5- та 6-камерні профільні системи</li>
-                <li>• Одно- та двокамерні енергозберігаючі склопакети</li>
-                <li>• Ламінація під дерево або антрацит</li>
-                <li>• Підвіконня, відливи та москітні сітки</li>
-              </ul>
-            </div>
-            <div class="card-bottom">
-              <span class="price">від 4 800 грн</span>
-              <a href="https://t.me" target="_blank" class="btn-tg">Розрахувати</a>
-            </div>
-          </div>
-        </div>
+<section class="calculator" id="calculator">
+<div class="container">
+<div class="heading"><small>ОНЛАЙН-КАЛЬКУЛЯТОР</small><h2>Розрахуйте вартість</h2><p>Оберіть параметри конструкції та отримайте попередню ціну.</p></div>
+<div class="calc-grid">
+<div class="panel">
+<h3>📐 Параметри замовлення</h3>
+<div class="field"><label>Тип конструкції</label>
+<select id="type">
+<option value="2800">Металопластикове вікно</option>
+<option value="3200">Балконне скління</option>
+<option value="4500">Панорамне скління</option>
+<option value="3500">Балконні двері</option>
+</select></div>
+<div class="two">
+<div class="field"><label>Ширина (см)</label><input type="number" id="w" value="130" min="30" max="1000"></div>
+<div class="field"><label>Висота (см)</label><input type="number" id="h" value="140" min="30" max="1000"></div>
+</div>
+<div class="field"><label>Профільна система</label>
+<select id="profile">
+<option value="1">Стандарт — 3 камери</option>
+<option value="1.2">Комфорт — 5 камер</option>
+<option value="1.4">Преміум — 6 камер</option>
+</select></div>
+<div class="field"><label>Склопакет</label>
+<select id="glass">
+<option value="1">Однокамерний</option>
+<option value="1.25">Двокамерний</option>
+<option value="1.45">Енергозберігаючий</option>
+</select></div>
+<div class="field"><label>Тип відкривання</label>
+<select id="opening">
+<option value="0">Глухе</option>
+<option value="450">Поворотне</option>
+<option value="750">Поворотно-відкидне</option>
+<option value="1100">Дві стулки</option>
+</select></div>
+<div class="field"><label>Додаткові послуги</label>
+<div class="checks">
+<label class="check"><input type="checkbox" class="extra" value="600"> Москітна сітка</label>
+<label class="check"><input type="checkbox" class="extra" value="500"> Підвіконня</label>
+<label class="check"><input type="checkbox" class="extra" value="400"> Відлив</label>
+<label class="check"><input type="checkbox" class="extra" value="1200"> Монтаж</label>
+<label class="check"><input type="checkbox" class="extra" value="800"> Демонтаж</label>
+<label class="check"><input type="checkbox" class="extra" value="900"> Оздоблення укосів</label>
+</div></div>
+</div>
+<div class="panel">
+<h3>💰 Ваш розрахунок</h3>
+<div class="pricebox"><small>Орієнтовна вартість</small><div class="price" id="total">3 500 ₴</div><small>Попередній розрахунок</small></div>
+<div class="line"><span>Площа</span><strong id="area">1.82 м²</strong></div>
+<div class="line"><span>Базова ціна</span><strong id="base">—</strong></div>
+<div class="line"><span>Профіль та склопакет</span><strong id="factors">—</strong></div>
+<div class="line"><span>Відкривання</span><strong id="openPrice">—</strong></div>
+<div class="line"><span>Додаткові послуги</span><strong id="extras">—</strong></div>
+<a class="btn full" id="order" href="#">Замовити розрахунок →</a>
+<p class="note">* Ціни демонстраційні та потребують заміни на фактичні тарифи компанії. Точна вартість визначається після замірів.</p>
+</div>
+</div>
+</div>
+</section>
 
-        <!-- Картка 2: Двері -->
-        <div class="card">
-          <div class="card-visual" style="background: linear-gradient(180deg, #fef3c7 0%, #fffbeb 100%);">
+<section id="gallery">
+<div class="container">
+<div class="heading"><small>ГАЛЕРЕЯ</small><h2>Комфорт у кожній деталі</h2><p>Приклади сучасних інтер'єрів та скління.</p></div>
+<div class="gallery">
+<img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Великі вікна">
+<img src="https://images.pexels.com/photos/2079249/pexels-photo-2079249.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Вікна">
+<img src="https://images.pexels.com/photos/4846101/pexels-photo-4846101.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Скління">
+<img src="https://images.pexels.com/photos/1642125/pexels-photo-1642125.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Інтер'єр">
+<img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Сучасний будинок">
+</div>
+</div>
+</section>
+
+<section class="dark">
+<div class="container">
+<div class="heading"><small>НАШІ ПЕРЕВАГИ</small><h2>Чому обирають нас?</h2><p>Комфорт та увага до кожного замовлення.</p></div>
+<div class="advantages">
+<div class="adv"><b>01</b><h3>Індивідуальний підхід</h3><p>Підбір конструкцій відповідно до ваших потреб та бюджету.</p></div>
+<div class="adv"><b>02</b><h3>Професійний монтаж</h3><p>Якісне встановлення та увага до кожної деталі.</p></div>
+<div class="adv"><b>03</b><h3>Зручний сервіс</h3><p>Консультація, заміри та попередній розрахунок.</p></div>
+</div>
+</div>
+</section>
+
+<section class="gray" id="contacts">
+<div class="container">
+<div class="heading"><small>КОНТАКТИ</small><h2>Замовте консультацію</h2><p>Працюємо у Кам'янському, на Правому березі.</p></div>
+<div class="contact">
+<div class="contactbox">
+<h3>Зв'яжіться з нами</h3>
+<p><strong>ТЕЛЕФОН</strong><a href="tel:+380000000000">+38 (000) 000-00-00</a></p>
+<p><strong>МІСТО</strong>Кам'янське, Правий берег</p>
+<p><strong>ПОСЛУГИ</strong>Вікна, балкони, скління та монтаж</p>
+<p><strong>ГРАФІК</strong>За попередньою домовленістю</p>
+<a href="tel:+380000000000" class="btn" style="margin-top:20px">Зателефонувати</a>
+</div>
+<div class="map">
+<div><div style="font-size:45px">📍</div><h3>Кам'янське</h3><p>Правий берег</p><a class="btn" style="margin-top:20px" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Правий+берег+Камянське">Відкрити карту</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<footer><strong>VIKNAPRO — ВІКНА ТА БАЛКОНИ</strong><br>Кам'янське · Правий берег<br>© 2026 Усі права захищені.</footer>
+
+<script>
+const el=id=>document.getElementById(id);
+const money=n=>Math.round(n).toLocaleString('uk-UA')+' ₴';
+
+function calculate(){
+let w=Number(el('w').value);
+let h=Number(el('h').value);
+if(!w||!h||w<30||h<30||w>1000||h>1000){
+el('total').textContent='Перевірте розміри';
+return;
+}
+let area=w*h/10000;
+let base=area*Number(el('type').value);
+let factor=Number(el('profile').value)*Number(el('glass').value);
+let construction=base*factor;
+let opening=Number(el('opening').value);
+let extras=0;
+document.querySelectorAll('.extra:checked').forEach(x=>extras+=Number(x.value));
+let total=construction+opening+extras;
+
+el('total').textContent=money(total);
+el('area').textContent=area.toFixed(2)+' м²';
+el('base').textContent=money(base);
+el('factors').textContent=money(construction-base);
+el('openPrice').textContent=money(opening);
+el('extras').textContent=money(extras);
+
+let msg='Доброго дня! Хочу замовити розрахунок у Кам’янському, Правий берег.%0A'+
+'Конструкція: '+el('type').selectedOptions[0].text+'%0A'+
+'Розмір: '+w+' × '+h+' см%0A'+
+'Профіль: '+el('profile').selectedOptions[0].text+'%0A'+
+'Склопакет: '+el('glass').selectedOptions[0].text+'%0A'+
+'Орієнтовна вартість: '+money(total);
+el('order').href='https://wa.me/380000000000?text='+encodeURIComponent(decodeURIComponent(msg));
+}
+document.querySelectorAll('input,select').forEach(x=>{
+x.addEventListener('input',calculate);
+x.addEventListener('change',calculate);
+});
+calculate();
+</script>
+</body>
+</html>
