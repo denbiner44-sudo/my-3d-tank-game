@@ -4,393 +4,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Для Дарьи ❤️</title>
-
+<title>Военно-историческое тестирование</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#101a13,#263b2b,#101710);
+ color:white;
+ min-height:100vh;
+ padding:20px 12px;
 }
-
-body {
-    background: #100609;
-    color: white;
-    font-family: Georgia, serif;
-    overflow-x: hidden;
-    text-align: center;
+.container{
+ max-width:550px;
+ margin:20px auto;
+ background:#19251c;
+ border:1px solid #52694e;
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 15px 45px #0008;
 }
-
-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
+.header{
+ background:#344c32;
+ padding:25px 18px;
+ text-align:center;
+ border-bottom:3px solid #91a76c;
 }
-
-main {
-    position: relative;
-    z-index: 2;
-    max-width: 650px;
-    margin: auto;
-    padding: 65px 22px;
+.header h1{font-size:23px;margin:10px 0}
+.header p{color:#d0ddc9;font-size:13px}
+.content{padding:22px}
+input{
+ width:100%;
+ padding:16px;
+ border-radius:10px;
+ border:1px solid #60765a;
+ background:#101a13;
+ color:white;
+ font-size:16px;
+ outline:none;
 }
-
-.glow {
-    color: #ff9a65;
-    text-shadow: 0 0 15px #ff4b20;
+button{
+ width:100%;
+ border:0;
+ padding:16px;
+ border-radius:10px;
+ background:#718d50;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:15px;
 }
-
-h1 {
-    font-size: clamp(35px, 9vw, 58px);
-    margin: 25px 0;
-    animation: appear 2s ease;
+button:active{transform:scale(.98)}
+button:disabled{opacity:.4}
+.progress{
+ height:8px;
+ background:#354435;
+ border-radius:10px;
+ margin:18px 0;
+ overflow:hidden;
 }
-
-h2 {
-    color: #ffad8a;
-    margin-bottom: 20px;
+.progress div{
+ height:100%;
+ width:0;
+ background:#a4c66d;
+ transition:.3s;
 }
-
-p {
-    line-height: 1.8;
-    font-size: 18px;
-    color: #f4d9d2;
+.question{font-size:19px;font-weight:bold;line-height:1.4;margin:20px 0}
+.option{
+ display:block;
+ padding:15px;
+ background:#263629;
+ border:1px solid #52654e;
+ border-radius:10px;
+ margin:10px 0;
+ cursor:pointer;
+ transition:.2s;
 }
-
-.subtitle {
-    color: #e6a58c;
-    letter-spacing: 3px;
-    font-size: 12px;
-    text-transform: uppercase;
+.option.selected{
+ background:#49653c;
+ border-color:#b1d58b;
 }
-
-button {
-    background: linear-gradient(120deg,#ff713e,#c92135);
-    border: 1px solid #ffb18b;
-    color: white;
-    padding: 16px 28px;
-    border-radius: 40px;
-    font-size: 16px;
-    margin-top: 28px;
-    box-shadow: 0 0 25px #ff492c66;
-    cursor: pointer;
-    transition: .3s;
+.option input{display:none}
+.small{color:#b7c6b2;font-size:13px}
+.hidden{display:none}
+.result{
+ background:#263b2b;
+ border:1px solid #718d50;
+ padding:18px;
+ border-radius:12px;
+ text-align:center;
 }
-
-button:active {
-    transform: scale(.94);
+.score{font-size:38px;font-weight:bold;color:#b6d989}
+.report{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ background:#101a13;
+ border:1px solid #52694e;
+ padding:14px;
+ border-radius:10px;
+ font-size:13px;
+ line-height:1.6;
+ margin-top:15px;
 }
-
-.section {
-    margin-top: 85px;
-    animation: appear 1.5s ease;
-}
-
-.card {
-    background: linear-gradient(145deg,#291018,#160b12);
-    border: 1px solid #a8493d66;
-    padding: 25px;
-    border-radius: 20px;
-    margin: 18px 0;
-    box-shadow: 0 0 25px #ff462015;
-}
-
-.card button {
-    margin-top: 15px;
-    padding: 11px 23px;
-}
-
-.hidden {
-    display: none;
-}
-
-.reveal {
-    color: #ffb18e;
-    margin-top: 17px;
-    font-style: italic;
-    animation: appear .8s;
-}
-
-.big-heart {
-    font-size: 55px;
-    animation: heartbeat 1.5s infinite;
-    margin: 20px;
-}
-
-.final {
-    padding: 35px 22px;
-    border-radius: 25px;
-    border: 1px solid #ff795b;
-    background: #35131e;
-    box-shadow: 0 0 35px #ff382e33;
-}
-
-footer {
-    margin-top: 75px;
-    color: #a77b78;
-    font-size: 13px;
-}
-
-@keyframes heartbeat {
-    0%,100% {transform:scale(1)}
-    50% {transform:scale(1.2)}
-}
-
-@keyframes appear {
-    from {opacity:0; transform:translateY(20px)}
-    to {opacity:1; transform:translateY(0)}
-}
-
-.spark {
-    position: fixed;
-    bottom: -20px;
-    animation: rise linear infinite;
-    opacity: .7;
-    pointer-events: none;
-    z-index: 1;
-}
-
-@keyframes rise {
-    to {
-        transform: translateY(-110vh) translateX(35px);
-        opacity: 0;
-    }
-}
-
 </style>
 </head>
-
 <body>
 
-<canvas id="fire"></canvas>
+<div class="container">
+ <div class="header">
+  <div style="font-size:35px">🛡️</div>
+  <h1>ВОЕННО-ИСТОРИЧЕСКИЙ ТЕСТ</h1>
+  <p>Проверка знаний по истории Украины</p>
+ </div>
 
-<main>
+ <div class="content">
 
-<div class="subtitle">Небольшая история для одного особенного человека</div>
+  <div id="start">
+   <h2>Идентификация участника</h2>
+   <p class="small">Перед началом тестирования укажите свой позывной.</p>
+   <input id="callsign" maxlength="30" placeholder="Введите позывной">
+   <button onclick="startTest()">НАЧАТЬ ТЕСТИРОВАНИЕ</button>
+   <p class="small" style="text-align:center">Тест содержит 6 вопросов.</p>
+  </div>
 
-<h1 class="glow">Дарья<br>Сергеевна</h1>
+  <div id="test" class="hidden">
+   <div class="small" id="participant"></div>
+   <div class="progress"><div id="bar"></div></div>
+   <div class="small" id="counter"></div>
+   <div class="question" id="question"></div>
+   <div id="options"></div>
+   <button id="next" onclick="nextQuestion()" disabled>СЛЕДУЮЩИЙ ВОПРОС</button>
+  </div>
 
-<div class="big-heart">❤️</div>
+  <div id="finish" class="hidden">
+   <h2 style="text-align:center">ТЕСТ ЗАВЕРШЁН</h2>
+   <div class="result">
+    <div>Ваш результат</div>
+    <div class="score" id="score"></div>
+    <div id="percent"></div>
+   </div>
+   <div class="report" id="report"></div>
+   <button onclick="sendWhatsApp()">ОТПРАВИТЬ ОТЧЁТ В WHATSAPP</button>
+   <button onclick="location.reload()" style="background:#475647">ПРОЙТИ ПОВТОРНО</button>
+   <p class="small">Отчёт откроется в WhatsApp. Для отправки необходимо нажать кнопку отправки в приложении.</p>
+  </div>
 
-<p>
-Знаешь, иногда человек появляется в твоём поле зрения,
-и тебе становится интересно узнать о нём немного больше...
-</p>
-
-<button onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">
-Начать маленькую историю ✨
-</button>
-
-
-<section class="section" id="intro">
-
-<h2>🔥 Девушка с огнём внутри</h2>
-
-<p>
-Первое, что хочется отметить — ты родилась 1 апреля.
-И это не просто дата в календаре...
-</p>
-
-<p style="margin-top:20px">
-Ты Овен. И я тоже.
-Говорят, Овны — люди с характером, огнём в душе,
-искренностью и особенной энергией.
-</p>
-
-<p style="margin-top:20px">
-Возможно, именно поэтому мне захотелось
-узнать тебя поближе.
-</p>
-
-</section>
-
-
-<section class="section">
-
-<h2>Несколько мыслей о тебе ❤️</h2>
-
-<div class="card">
-<h2>🔥 Твой огонь</h2>
-<p>Есть люди, которые просто обращают на себя внимание. А есть те, в которых чувствуется что-то особенное.</p>
-<button onclick="reveal(1)">Открыть мысль</button>
-<div id="r1" class="reveal hidden">
-Мне кажется, в тебе есть именно такая искра. И мне интересно узнать, какая ты на самом деле.
+ </div>
 </div>
-</div>
-
-<div class="card">
-<h2>🌹 Твоя красота</h2>
-<p>Красота — это ведь не только внешность...</p>
-<button onclick="reveal(2)">Открыть мысль</button>
-<div id="r2" class="reveal hidden">
-Иногда даже одного взгляда достаточно, чтобы захотелось узнать человека, а не просто полюбоваться им.
-</div>
-</div>
-
-<div class="card">
-<h2>✨ Твоя загадка</h2>
-<p>Есть ещё столько всего, чего я о тебе не знаю.</p>
-<button onclick="reveal(3)">Открыть мысль</button>
-<div id="r3" class="reveal hidden">
-И, пожалуй, именно это самое интересное. Мне хочется узнавать тебя постепенно, без спешки.
-</div>
-</div>
-
-</section>
-
-
-<section class="section">
-
-<h2>♈ Два Овна...</h2>
-
-<p>
-Представляешь, два огненных знака зодиака.
-Две независимые натуры, два характера,
-две искры...
-</p>
-
-<p style="margin-top:20px">
-Кто знает, может, иногда два огня не спорят,
-а создают самое красивое пламя? 🔥
-</p>
-
-</section>
-
-
-<section class="section">
-
-<h2>💌 И кое-что от меня</h2>
-
-<div class="final">
-
-<div class="big-heart">❤️</div>
-
-<p>
-Дарья, я не стану делать вид,
-будто знаю тебя или могу рассказать,
-какой ты человек.
-</p>
-
-<p style="margin-top:18px">
-Мы ведь ещё только в самом начале знакомства.
-Но знаешь, мне действительно хотелось бы
-узнать тебя лучше.
-</p>
-
-<p style="margin-top:18px">
-Узнать, что заставляет тебя улыбаться,
-о чём ты мечтаешь, что любишь,
-какая ты, когда счастлива,
-и даже о чём можешь говорить часами.
-</p>
-
-<p style="margin-top:18px">
-Не хочу придумывать красивую историю
-вместо настоящего знакомства.
-Мне было бы интереснее написать её вместе с тобой.
-</p>
-
-<h2 style="margin-top:30px">
-Возможно, это начало чего-то хорошего... ❤️
-</h2>
-
-</div>
-
-</section>
-
-
-<section class="section">
-
-<h2>А теперь один вопрос...</h2>
-
-<p>
-Ты позволишь мне немного лучше узнать
-эту огненную девушку-Овна? 🔥
-</p>
-
-<button onclick="yes()">Мне интересно ❤️</button>
-
-<div id="answer" class="hidden reveal">
-Тогда, возможно, самое интересное ещё впереди... 😊
-</div>
-
-</section>
-
-<footer>
-Создано с теплом и искренним интересом ❤️<br>
-Для Дарьи Сергеевны
-</footer>
-
-</main>
 
 <script>
-function reveal(n) {
-    document.getElementById('r'+n).classList.toggle('hidden');
+const ADMIN_PHONE = "380756805069";
+
+const questions = [
+ {
+  q:"В каком году Украина провозгласила независимость?",
+  a:["1989 год","1990 год","1991 год","1996 год"],
+  correct:2
+ },
+ {
+  q:"В каком году была создана Украинская повстанческая армия (УПА)?",
+  a:["1918 год","1942 год","1945 год","1991 год"],
+  correct:1
+ },
+ {
+  q:"Как называлось украинское военное формирование, созданное в 1914 году?",
+  a:["Украинские сечевые стрельцы","Запорожская Сечь","Армия УНР","УПА"],
+  correct:0
+ },
+ {
+  q:"Кто возглавлял Войско Запорожское во время Национально-освободительной войны XVII века?",
+  a:["Иван Мазепа","Богдан Хмельницкий","Пётр Дорошенко","Павел Полуботок"],
+  correct:1
+ },
+ {
+  q:"В каком году была принята Конституция Украины?",
+  a:["1991 год","1994 год","1996 год","2004 год"],
+  correct:2
+ },
+ {
+  q:"Как называлась армия Украинской Народной Республики?",
+  a:["Армия УНР","Красная армия","УПА","Украинские сечевые стрельцы"],
+  correct:0
+ }
+];
+
+let current=0;
+let answers=[];
+let callsign="";
+
+function startTest(){
+ callsign=document.getElementById("callsign").value.trim();
+ if(!callsign){
+  alert("Введите позывной!");
+  return;
+ }
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("test").classList.remove("hidden");
+ document.getElementById("participant").textContent="ПОЗЫВНОЙ: "+callsign;
+ showQuestion();
 }
 
-function yes() {
-    document.getElementById('answer').classList.remove('hidden');
-    for(let i=0;i<18;i++) heart();
+function showQuestion(){
+ const q=questions[current];
+ document.getElementById("counter").textContent=
+ "ВОПРОС "+(current+1)+" ИЗ "+questions.length;
+ document.getElementById("bar").style.width=
+ (current/questions.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+
+ const box=document.getElementById("options");
+ box.innerHTML="";
+
+ q.a.forEach((answer,index)=>{
+  const label=document.createElement("label");
+  label.className="option";
+  label.innerHTML='<input type="radio" name="answer" value="'+index+'"><span></span>';
+  label.querySelector("span").textContent=
+   String.fromCharCode(65+index)+". "+answer;
+
+  label.onclick=()=>{
+   document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+   label.classList.add("selected");
+   label.querySelector("input").checked=true;
+   document.getElementById("next").disabled=false;
+  };
+  box.appendChild(label);
+ });
+
+ document.getElementById("next").disabled=true;
+ document.getElementById("next").textContent=
+ current===questions.length-1?"ЗАВЕРШИТЬ ТЕСТ":"СЛЕДУЮЩИЙ ВОПРОС";
 }
 
-function heart() {
-    const h=document.createElement('div');
-    h.innerHTML=['❤️','💗','✨','🔥'][Math.floor(Math.random()*4)];
-    h.className='spark';
-    h.style.left=Math.random()*100+'vw';
-    h.style.animationDuration=(3+Math.random()*4)+'s';
-    h.style.fontSize=(15+Math.random()*22)+'px';
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),7000);
+function nextQuestion(){
+ const selected=document.querySelector('input[name="answer"]:checked');
+ if(!selected)return;
+
+ answers[current]=Number(selected.value);
+ current++;
+
+ if(current<questions.length){
+  showQuestion();
+ }else{
+  finishTest();
+ }
 }
 
-// Огненные частицы
-const canvas=document.getElementById('fire');
-const ctx=canvas.getContext('2d');
-let particles=[];
+function finishTest(){
+ document.getElementById("test").classList.add("hidden");
+ document.getElementById("finish").classList.remove("hidden");
 
-function resize(){
-    canvas.width=innerWidth;
-    canvas.height=innerHeight;
+ let correct=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.correct)correct++;
+ });
+
+ const percent=Math.round(correct/questions.length*100);
+
+ document.getElementById("score").textContent=
+ correct+" / "+questions.length;
+ document.getElementById("percent").textContent=
+ "Правильных ответов: "+percent+"%";
+
+ let report=
+ "📋 ОТЧЁТ О ТЕСТИРОВАНИИ\n"+
+ "━━━━━━━━━━━━━━━━━━\n"+
+ "Позывной: "+callsign+"\n"+
+ "Дата: "+new Date().toLocaleString("ru-RU")+"\n\n";
+
+ questions.forEach((q,i)=>{
+  const ok=answers[i]===q.correct;
+  report+="Вопрос "+(i+1)+": "+q.q+"\n";
+  report+="Ответ: "+q.a[answers[i]]+"\n";
+  report+="Правильный ответ: "+q.a[q.correct]+"\n";
+  report+="Результат: "+(ok?"✅ Верно":"❌ Неверно")+"\n\n";
+ });
+
+ report+="━━━━━━━━━━━━━━━━━━\n";
+ report+="ИТОГ: "+correct+" из "+questions.length+"\n";
+ report+="РЕЗУЛЬТАТ: "+percent+"%";
+
+ document.getElementById("report").textContent=report;
+ window.finalReport=report;
+ document.getElementById("bar").style.width="100%";
 }
-resize();
-window.addEventListener('resize',resize);
 
-for(let i=0;i<65;i++){
-    particles.push({
-        x:Math.random()*innerWidth,
-        y:Math.random()*innerHeight,
-        r:Math.random()*2+1,
-        speed:Math.random()*0.8+0.3,
-        alpha:Math.random()
-    });
+function sendWhatsApp(){
+ const url="https://wa.me/"+ADMIN_PHONE+
+ "?text="+encodeURIComponent(window.finalReport);
+ window.open(url,"_blank");
 }
-
-function animate(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    particles.forEach(p=>{
-        p.y-=p.speed;
-        p.x+=Math.sin(p.y*.01)*.4;
-
-        if(p.y<0){
-            p.y=canvas.height;
-            p.x=Math.random()*canvas.width;
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fillStyle=`rgba(255,${100+Math.random()*100},40,${p.alpha})`;
-        ctx.shadowBlur=12;
-        ctx.shadowColor='#ff5722';
-        ctx.fill();
-    });
-
-    requestAnimationFrame(animate);
-}
-animate();
 </script>
-
 </body>
 </html>
